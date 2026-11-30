@@ -16,6 +16,7 @@ class AccessControlSeeder extends Seeder
             'schools.access' => ['Access school', 'View an authorized school.'],
             'users.manage' => ['Manage users', 'Create and manage users within the assigned scope.'],
             'roles.assign' => ['Assign roles', 'Assign permitted roles within the assigned scope.'],
+            'academic_sessions.manage' => ['Manage academic sessions', 'Create and manage academic sessions in the assigned school scope.'],
         ];
 
         $permissions = collect($definitions)->mapWithKeys(
@@ -41,9 +42,10 @@ class AccessControlSeeder extends Seeder
             'platform_super_admin' => array_keys($definitions),
             'organization_admin' => [
                 'dashboard.view', 'organizations.access', 'schools.access', 'users.manage', 'roles.assign',
+                'academic_sessions.manage',
             ],
             'school_admin' => [
-                'dashboard.view', 'schools.access', 'users.manage', 'roles.assign',
+                'dashboard.view', 'schools.access', 'users.manage', 'roles.assign', 'academic_sessions.manage',
             ],
             'office_manager' => ['dashboard.view', 'schools.access'],
             'teacher' => ['dashboard.view', 'schools.access'],

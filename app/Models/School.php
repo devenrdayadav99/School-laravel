@@ -22,6 +22,11 @@ class School extends Model
         return $this->hasOne(SchoolSetting::class);
     }
 
+    public function academicSessions(): HasMany
+    {
+        return $this->hasMany(AcademicSession::class);
+    }
+
     public function memberships(): HasMany
     {
         return $this->hasMany(SchoolMembership::class);

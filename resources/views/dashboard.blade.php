@@ -27,6 +27,30 @@
                 @endforelse
             </ul>
         </div>
+        @if (!empty($academicSessionsUrl))
+            <div class="dashboard-panel">
+                <h2>Academic setup</h2>
+                <p class="muted">Manage this school’s academic sessions.</p>
+                <a class="button button-secondary" href="{{ $academicSessionsUrl }}">Academic sessions</a>
+            </div>
+        @endif
+        @isset($academicSessionSchools)
+            @if ($academicSessionSchools->isNotEmpty())
+                <div class="dashboard-panel">
+                    <h2>Academic setup</h2>
+                    <p class="muted">Choose a school to manage its academic sessions.</p>
+                    <ul class="role-list">
+                        @foreach ($academicSessionSchools as $academicSessionSchool)
+                            <li>
+                                <a href="{{ route('schools.academic-sessions.index', $academicSessionSchool) }}">
+                                    {{ $academicSessionSchool->name }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        @endisset
         <p class="placeholder-note">This is an access and authentication placeholder. ERP tools will be added in later approved phases.</p>
     </section>
 @endsection

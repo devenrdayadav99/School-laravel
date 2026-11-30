@@ -62,6 +62,7 @@ h2 { margin: 0 0 8px; font-size: 18px; }
 .dashboard-header .button { min-height: 44px; }
 .dashboard-card > .muted { margin: 16px 0 22px; }
 .dashboard-panel { padding: 18px; border: 1px solid #e2e8f2; border-radius: 16px; background: #f8faff; }
+.dashboard-panel + .dashboard-panel { margin-top: 14px; }
 .dashboard-panel .muted { margin: 0 0 10px; }
 .role-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .role-list li { padding: 8px 11px; border-radius: 999px; background: #e7efff; color: #234b9e; font-size: 14px; font-weight: 650; }
