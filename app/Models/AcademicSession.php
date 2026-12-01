@@ -40,6 +40,16 @@ class AcademicSession extends Model
         return $this->hasMany(AcademicSessionActivationLog::class);
     }
 
+    public function sections(): HasMany
+    {
+        return $this->hasMany(AcademicSection::class);
+    }
+
+    public function studentAcademicRecords(): HasMany
+    {
+        return $this->hasMany(StudentAcademicRecord::class);
+    }
+
     protected function isActive(): Attribute
     {
         return Attribute::get(fn (): bool => $this->relationLoaded('activeAssignment')

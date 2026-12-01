@@ -1,0 +1,39 @@
+# Local environment and credentials
+/.env
+/.env.*
+!/.env.example
+/auth.json
+/.npmrc
+*.pem
+*.p12
+*.key
+
+# Dependencies and frontend build output
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+
+# Local databases and backups
+/database/*.sqlite
+/database/*.sqlite-*
+/storage/app/backups/
+
+# Runtime/private files and generated framework state
+/storage/app/private/
+/storage/framework/cache/data/
+/storage/framework/sessions/
+/storage/framework/testing/
+/storage/framework/views/
+/storage/logs/*
+!/storage/logs/.gitignore
+/bootstrap/cache/*.php
+
+# Test/editor state
+/.phpunit.cache/
+/.phpunit.result.cache
+/.fleet/
+/.idea/
+/.vscode/
+/.zed/

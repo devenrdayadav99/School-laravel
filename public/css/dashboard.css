@@ -1,0 +1,72 @@
+.page-shell.dashboard-shell { display: block; padding: 0; }
+.erp-dashboard { display: grid; width: min(100%, 1440px); min-height: 100dvh; margin: 0 auto; }
+.dashboard-sidebar { display: none; }
+.dashboard-main { display: grid; min-width: 0; align-content: start; gap: 22px; padding: 18px 14px max(28px, env(safe-area-inset-bottom)); }
+.dashboard-mobile-menu { position: sticky; z-index: 5; top: 0; padding: 8px 14px; border-bottom: 1px solid #dce4f0; background: #fff; }
+.dashboard-mobile-menu summary { display: flex; min-height: 44px; align-items: center; gap: 10px; color: #18253c; font-weight: 750; list-style: none; cursor: pointer; }
+.dashboard-mobile-menu summary::-webkit-details-marker { display: none; }
+.dashboard-mobile-menu summary span { color: #627089; font-size: 13px; font-weight: 500; }
+.dashboard-mobile-menu nav { display: grid; gap: 4px; padding: 8px 0 4px; }
+.dashboard-mobile-menu nav a, .dashboard-mobile-menu nav button { display: flex; min-height: 44px; align-items: center; padding: 9px 12px; border: 0; border-radius: 10px; background: transparent; color: #263750; font: inherit; font-weight: 650; text-align: left; text-decoration: none; }
+.dashboard-mobile-menu nav a:active, .dashboard-mobile-menu nav button:active { background: #edf3ff; }
+.dashboard-mobile-menu nav form { margin: 0; }
+.dashboard-welcome { display: grid; gap: 12px; padding: 8px 2px 4px; }
+.dashboard-welcome .eyebrow, .dashboard-section-heading .eyebrow { margin: 0 0 5px; }
+.dashboard-welcome .muted { margin: 8px 0 0; }
+.dashboard-role-chip { justify-self: start; max-width: 100%; padding: 8px 12px; border: 1px solid #d9e4fa; border-radius: 999px; background: #edf3ff; color: #234b9e; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.dashboard-section { display: grid; min-width: 0; gap: 14px; scroll-margin-top: 72px; }
+.dashboard-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; }
+.dashboard-section-heading h2, .module-summary h2 { margin: 0; font-size: 22px; }
+.dashboard-section-heading .muted { margin: 6px 0 0; }
+.dashboard-card-grid { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.module-card { display: grid; min-width: 0; align-content: start; gap: 10px; padding: 17px; border: 1px solid #dfe6f0; border-radius: 17px; background: #fff; box-shadow: 0 5px 18px rgb(31 52 83 / 4%); }
+.module-card.is-inactive { border-color: #edd6bb; background: #fffaf4; }
+.module-card h3 { margin: 0; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.module-card > .muted { margin: 0; font-size: 14px; }
+.module-card-heading { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 10px; }
+.module-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #edf3ff; font-size: 21px; }
+.module-status { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; background: #e9f7ee; color: #17643a; font-size: 12px; font-weight: 750; }
+.is-inactive .module-status { background: #fff0da; color: #855013; }
+.school-organization { margin: 0; color: #2459cf; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.module-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.module-actions .button { min-width: 0; min-height: 44px; flex: 1 1 145px; padding: 10px 12px; font-size: 14px; text-align: center; text-decoration: none; }
+.module-actions .button-primary, .dashboard-provision-form .button-primary { width: auto; margin: 0; border: 0; background: #2459cf; color: #fff; }
+.dashboard-provision-form { display: grid; gap: 10px; margin-top: 2px; }
+.dashboard-provision-form label { display: grid; gap: 5px; color: #33415a; font-size: 14px; font-weight: 650; }
+.dashboard-provision-form input, .dashboard-provision-form select { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid #cbd5e4; border-radius: 10px; background: #fff; color: #18253c; font: inherit; font-size: 16px; }
+.dashboard-provision-form .button { min-height: 46px; }
+.module-summary { padding: 15px 16px; border: 1px solid #dfe6f0; border-radius: 15px; background: #f8faff; }
+.module-summary .eyebrow { margin: 0 0 4px; }
+.module-summary .muted { margin: 5px 0 0; }
+.module-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
+.module-shortcuts a { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 12px; border: 1px solid #cbd5e4; border-radius: 10px; background: #fff; color: #2459cf; font-size: 14px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; text-decoration: none; }
+.dashboard-empty, .dashboard-notice, .dashboard-errors { padding: 16px; border: 1px solid #dfe6f0; border-radius: 15px; background: #fff; }
+.dashboard-empty h2 { margin: 0 0 6px; }
+.dashboard-empty p { margin: 0; }
+.dashboard-notice { border-color: #bfe4ca; background: #eaf7ef; color: #17643a; }
+.dashboard-errors { border-color: #f2c8c3; background: #fff0ee; color: #9c2d24; }
+.dashboard-errors ul { margin: 6px 0 0; padding-left: 20px; }
+.dashboard-footer { margin: 0; color: #78859b; font-size: 13px; line-height: 1.5; }
+
+@media (min-width: 700px) {
+    .dashboard-mobile-menu { display: none; }
+    .erp-dashboard { grid-template-columns: 235px minmax(0, 1fr); }
+    .dashboard-sidebar { position: sticky; top: 0; display: flex; height: 100dvh; flex-direction: column; gap: 28px; padding: 24px 14px; border-right: 1px solid #dce4f0; background: #fff; }
+    .dashboard-brand { display: flex; align-items: center; gap: 11px; color: #18253c; font-size: 16px; font-weight: 800; text-decoration: none; }
+    .dashboard-brand small { display: block; margin-top: 2px; color: #738099; font-size: 12px; font-weight: 550; }
+    .dashboard-brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #2459cf; color: #fff; font-size: 20px; }
+    .dashboard-sidebar nav { display: grid; align-content: start; gap: 5px; }
+    .dashboard-sidebar nav a { display: flex; min-height: 46px; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 11px; color: #33415a; font-size: 14px; font-weight: 650; text-decoration: none; }
+    .dashboard-sidebar nav a:hover { background: #edf3ff; color: #2459cf; }
+    .dashboard-sidebar nav a span { width: 22px; text-align: center; }
+    .dashboard-sidebar > form { margin-top: auto; }
+    .dashboard-sidebar > form .button { width: 100%; min-height: 44px; }
+    .dashboard-main { gap: 27px; padding: 30px clamp(22px, 4vw, 54px) 40px; }
+    .dashboard-welcome { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    .dashboard-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .school-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-mobile-menu nav a, .dashboard-mobile-menu nav button { scroll-behavior: auto; }
+}

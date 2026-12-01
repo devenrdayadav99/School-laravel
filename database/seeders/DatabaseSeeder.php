@@ -16,5 +16,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(OrganizationSchoolSeeder::class);
         $this->call(AccessControlSeeder::class);
+        $this->call(AcademicStructureSeeder::class);
     }
 }

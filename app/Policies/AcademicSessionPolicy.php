@@ -32,7 +32,8 @@ class AcademicSessionPolicy
     {
         $organization = $school->organization;
 
-        return $organization !== null
+        return $school->status === 'active'
+            && $organization !== null
             && $user->hasPermission('academic_sessions.manage', $organization, $school);
     }
 }

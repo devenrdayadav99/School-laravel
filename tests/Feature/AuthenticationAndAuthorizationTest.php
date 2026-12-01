@@ -38,6 +38,7 @@ class AuthenticationAndAuthorizationTest extends TestCase
         $user->assignRole(Role::where('slug', 'platform_super_admin')->firstOrFail());
 
         $this->assertTrue(Hash::check($password, $user->fresh()->password));
+        $this->get('/')->assertRedirect('/dashboard');
         $this->get('/login')->assertOk();
         $this->get('/register')->assertNotFound();
 

@@ -1,0 +1,16 @@
+@extends('layouts.erp')
+@section('title', 'Streams · '.$school->name)
+@section('content')
+<section class="structure-page">
+    <header class="academic-page-heading"><div><p class="eyebrow">{{ $school->name }}</p><h1>Streams</h1><p class="muted">Add configurable streams and choose exactly which classes use them.</p></div><a class="button button-secondary academic-heading-button" href="{{ route('schools.academic-structure.index', $school) }}">Structure overview</a></header>
+    <form class="structure-form-card" method="POST" action="{{ $stream->exists ? route('schools.academic-structure.streams.update', [$school, $stream->id]) : route('schools.academic-structure.streams.store', $school) }}">
+        @csrf @if($stream->exists) @method('PUT') @endif<h2>{{ $stream->exists ? 'Edit stream' : 'Add stream' }}</h2>
+        <div class="structure-form-grid"><div class="academic-field"><label for="stream-name">Stream name</label><input id="stream-name" name="name" required maxlength="100" value="{{ old('name', $stream->name) }}">@error('name')<p class="academic-error">{{ $message }}</p>@enderror</div><label class="structure-check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $stream->is_active ?? true))> Active</label></div>
+        <fieldset class="structure-class-options"><legend>Applicable classes</legend>@forelse($classes as $classOption)<label class="structure-check"><input type="checkbox" name="class_ids[]" value="{{ $classOption->id }}" @checked(in_array($classOption->id, old('class_ids', $stream->exists ? $stream->classes->pluck('id')->all() : [])))>{{ $classOption->name }}</label>@empty<p class="muted">Add classes before assigning streams.</p>@endforelse</fieldset>
+        @error('class_ids')<p class="academic-error">{{ $message }}</p>@enderror
+        <div class="academic-form-actions"><button class="button button-primary" type="submit">{{ $stream->exists ? 'Save stream' : 'Add stream' }}</button>@if($stream->exists)<a class="button button-secondary" href="{{ route('schools.academic-structure.streams', $school) }}">Cancel edit</a>@endif</div>
+    </form>
+    <div class="structure-list">@forelse($streams as $item)<article class="structure-card"><div class="structure-card-main"><h2>{{ $item->name }}</h2><p class="muted">Classes: {{ $item->classes->pluck('name')->join(', ') ?: 'No classes assigned' }}</p><span class="academic-status {{ $item->is_active ? 'is-active' : 'is-inactive' }}">{{ $item->is_active ? 'Active' : 'Inactive' }}</span></div><div class="structure-actions"><a class="button button-secondary" href="{{ route('schools.academic-structure.streams', [$school, 'edit' => $item->id]) }}">Edit</a><form method="POST" action="{{ route('schools.academic-structure.streams.status', [$school, $item->id]) }}">@csrf @method('PATCH')<input type="hidden" name="is_active" value="{{ $item->is_active ? 0 : 1 }}"><button class="button button-secondary" type="submit">{{ $item->is_active ? 'Disable' : 'Enable' }}</button></form></div></article>@empty<div class="academic-empty-state"><p class="muted">No streams added. Streams are optional for every class.</p></div>@endforelse</div>
+    {{ $streams->links() }}
+</section>
+@endsection

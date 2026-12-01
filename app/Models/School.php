@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['organization_id', 'name', 'slug', 'status'])]
+#[Fillable(['organization_id', 'name', 'slug', 'status', 'code', 'type', 'address', 'city', 'state', 'phone', 'email'])]
 class School extends Model
 {
     public function organization(): BelongsTo
@@ -25,6 +25,31 @@ class School extends Model
     public function academicSessions(): HasMany
     {
         return $this->hasMany(AcademicSession::class);
+    }
+
+    public function academicClasses(): HasMany
+    {
+        return $this->hasMany(AcademicClass::class);
+    }
+
+    public function academicStreams(): HasMany
+    {
+        return $this->hasMany(AcademicStream::class);
+    }
+
+    public function academicSections(): HasMany
+    {
+        return $this->hasMany(AcademicSection::class);
+    }
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
+
+    public function studentNumberSettings(): HasOne
+    {
+        return $this->hasOne(SchoolStudentNumberSetting::class);
     }
 
     public function memberships(): HasMany

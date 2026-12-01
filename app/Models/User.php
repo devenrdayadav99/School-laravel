@@ -133,6 +133,33 @@ class User extends Authenticatable
         return $this->hasPermission('organizations.access', $organization);
     }
 
+    public function canViewDashboard(): bool
+    {
+        if ($this->hasPermission('dashboard.view')) {
+            return true;
+        }
+
+        $organizationIds = $this->organizationMemberships()
+            ->where('status', 'active')
+            ->pluck('organization_id');
+
+        if ($organizationIds->isNotEmpty() && $this->organizationRoles()
+            ->wherePivotIn('organization_id', $organizationIds)
+            ->whereHas('permissions', fn ($query) => $query->where('permissions.slug', 'dashboard.view'))
+            ->exists()) {
+            return true;
+        }
+
+        $schoolIds = $this->schoolMemberships()
+            ->where('status', 'active')
+            ->pluck('school_id');
+
+        return $schoolIds->isNotEmpty() && $this->schoolRoles()
+            ->wherePivotIn('school_id', $schoolIds)
+            ->whereHas('permissions', fn ($query) => $query->where('permissions.slug', 'dashboard.view'))
+            ->exists();
+    }
+
     public function canAccessSchool(School $school): bool
     {
         $organization = $school->organization;

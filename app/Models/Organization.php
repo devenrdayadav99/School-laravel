@@ -16,6 +16,11 @@ class Organization extends Model
         return $this->hasMany(School::class);
     }
 
+    public function activeSchools(): HasMany
+    {
+        return $this->schools()->where('status', 'active');
+    }
+
     public function settings(): HasOne
     {
         return $this->hasOne(OrganizationSetting::class);
@@ -31,5 +36,10 @@ class Organization extends Model
         return $this->belongsToMany(User::class, 'organization_memberships')
             ->withPivot('status')
             ->withTimestamps();
+    }
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
     }
 }
